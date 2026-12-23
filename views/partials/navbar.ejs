@@ -1,0 +1,32 @@
+﻿<%# FILE: views/partials/navbar.ejs %>
+<%# ROLE: Shows the role-aware primary portal navigation with touch-sized links. %>
+<%# USED BY: views/layouts/main.ejs. %>
+<nav class="main-navigation" aria-label="Main navigation">
+  <div class="page-container">
+    <div class="flex min-h-12 items-center justify-between md:hidden">
+      <span class="font-semibold">Portal menu</span>
+      <button class="secondary-button !min-h-11 !border-white !bg-transparent !px-4 !text-white" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-links">Menu</button>
+    </div>
+    <div id="primary-links" class="hidden flex-col py-2 md:flex md:flex-row md:items-center md:py-0">
+      <a class="nav-link" href="/" <% if (currentPath === "/") { %>aria-current="page"<% } %>>Home</a>
+      <% if (currentUser && ["CITIZEN", "VOLUNTEER"].includes(currentUser.role)) { %>
+        <a class="nav-link" href="/complaints/new" <% if (currentPath === "/complaints/new") { %>aria-current="page"<% } %>>Report an issue</a>
+        <a class="nav-link" href="/citizen/complaints" <% if (currentPath === "/citizen/complaints") { %>aria-current="page"<% } %>>My complaints</a>
+      <% } %>
+      <% if (currentUser && currentUser.role === "VOLUNTEER") { %><a class="nav-link" href="/volunteer/dashboard" <% if (currentPath.startsWith("/volunteer")) { %>aria-current="page"<% } %>>Volunteer workspace</a><% } %>
+      <% if (currentUser && currentUser.role === "ADMIN") { %><a class="nav-link" href="/admin/dashboard" <% if (currentPath.startsWith("/admin/dashboard")) { %>aria-current="page"<% } %>>Admin queue</a><a class="nav-link" href="/admin/volunteers" <% if (currentPath === "/admin/volunteers") { %>aria-current="page"<% } %>>Volunteers</a><% } %>
+      <% if (currentUser && currentUser.role === "SUPERVISOR") { %><a class="nav-link" href="/supervisor/dashboard" <% if (currentPath.startsWith("/supervisor")) { %>aria-current="page"<% } %>>Supervisor oversight</a><a class="nav-link" href="/admin/volunteers" <% if (currentPath === "/admin/volunteers") { %>aria-current="page"<% } %>>Volunteers</a><% } %>
+      <a class="nav-link" href="/#charter">Citizen charter</a>
+      <% if (currentUser) { %>
+        <a class="nav-link md:ml-auto" href="/notifications" <% if (currentPath.startsWith("/notifications")) { %>aria-current="page"<% } %>>Notifications <span class="ml-1 rounded-full bg-white/15 px-2 py-0.5 text-xs" data-live-unread-count hidden></span></a>
+        <form class="flex items-center" method="post" action="/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="nav-link w-full border-0 bg-transparent text-left" type="submit">Sign out</button>
+        </form>
+      <% } else { %>
+        <a class="nav-link md:ml-auto" href="/login">Sign in</a>
+        <a class="nav-link" href="/register">Create account</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,19 @@
+<%# FILE: views/partials/intake-check-list.ejs %>
+<%# ROLE: Shows recorded volunteer intake findings and their private photo evidence. %>
+<% if (intakeChecks && intakeChecks.length) { %>
+  <section class="mt-6 rounded-lg border border-slate-200 bg-white p-5">
+    <h2 class="text-xl font-semibold">Volunteer intake checks</h2>
+    <ol class="mt-4 space-y-4">
+      <% intakeChecks.forEach(item => { %>
+        <li class="grid gap-3 border-l-2 border-gba-700 pl-4 sm:grid-cols-[1fr_auto]">
+          <div>
+            <p class="font-medium"><%= item.result.replaceAll("_", " ") %> · <%= item.volunteerId ? item.volunteerId.name : "Volunteer" %></p>
+            <p class="mt-1 text-sm text-slate-600"><%= item.note %> · <%= Math.round(item.distanceM) %> m from issue · <%= new Date(item.createdAt).toLocaleString() %></p>
+            <% if (item.duplicateOf) { %><p class="mt-1 text-sm">Possible duplicate: <%= item.duplicateOf.complaintCode %></p><% } %>
+          </div>
+          <img class="max-h-36 w-auto rounded border object-contain" src="/photos/<%= item.photoId %>" alt="Volunteer intake evidence">
+        </li>
+      <% }); %>
+    </ol>
+  </section>
+<% } %>

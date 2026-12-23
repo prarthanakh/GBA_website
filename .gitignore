@@ -1,0 +1,9 @@
+# FILE: .gitignore
+# ROLE: Keeps private environment files and generated local data out of version control.
+# USED BY: Git.
+
+node_modules/
+.env
+uploads/
+*.log
+.DS_Store

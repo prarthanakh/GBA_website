@@ -1,0 +1,9 @@
+﻿<%# FILE: views/partials/error-summary.ejs %>
+<%# ROLE: Presents form errors in a prominent, announced summary near the start of a page. %>
+<%# USED BY: Registration, login and other form pages. %>
+<% if (typeof error !== "undefined" && error) { %>
+  <div class="error-summary mb-5" role="alert" aria-live="assertive" tabindex="-1">
+    <h2 class="text-lg font-semibold text-govred-700">There is a problem</h2>
+    <p class="mb-0 mt-2"><%= error %></p>
+  </div>
+<% } %>

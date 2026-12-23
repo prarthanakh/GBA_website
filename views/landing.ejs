@@ -1,0 +1,72 @@
+﻿<%# FILE: views/landing.ejs %>
+<%# ROLE: Introduces the complaint service, reporting steps, live totals and citizen charter. %>
+<%# USED BY: app.js for the public home page. %>
+<%- include("layouts/main", { body: `
+  <section class="page-title" aria-labelledby="home-title">
+    <h1 id="home-title">GBA Citizen Complaint Portal</h1>
+    <p>Report a civic issue, follow its progress and share feedback on the recorded resolution.</p>
+  </section>
+
+  <section id="disclaimer" class="notice notice-warning mb-6" role="note" aria-label="Prototype notice">
+    <strong>Academic prototype:</strong> This portal is not an official GBA service. Reports are project test data and are not sent to municipal officials.
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title" class="mb-4">Online services</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <article class="surface p-5 sm:p-6">
+        <h3>Register a complaint</h3>
+        <p class="mt-2 text-muted">Provide the issue details, a location and a photograph to create a trackable report.</p>
+        <a class="primary-button mt-3 w-full sm:w-auto" href="/complaints/new">Register a complaint</a>
+      </article>
+      <article class="surface p-5 sm:p-6">
+        <h3>Track complaint status</h3>
+        <p class="mt-2 text-muted">Sign in to review your reports, status history and resolution evidence.</p>
+        <a class="secondary-button mt-3 w-full sm:w-auto" href="/citizen/complaints">Track complaint status</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="mt-8" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="mb-4">How it works</h2>
+    <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="report-step"><span class="badge">Step 1</span><h3 class="mt-3">Report</h3><p class="mb-0 text-sm text-muted">Describe the civic issue and mark where it is.</p></li>
+      <li class="report-step"><span class="badge">Step 2</span><h3 class="mt-3">Review</h3><p class="mb-0 text-sm text-muted">An administrator checks the information.</p></li>
+      <li class="report-step"><span class="badge">Step 3</span><h3 class="mt-3">Action</h3><p class="mb-0 text-sm text-muted">Work and updates are recorded on the report.</p></li>
+      <li class="report-step"><span class="badge">Step 4</span><h3 class="mt-3">Confirm</h3><p class="mb-0 text-sm text-muted">Review the evidence and share feedback.</p></li>
+    </ol>
+  </section>
+
+  <section id="statistics" class="mt-8" aria-labelledby="statistics-title">
+    <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+      <div><h2 id="statistics-title">Portal statistics</h2><p class="mb-0 text-sm text-muted">Counts from the complaint records in this prototype.</p></div>
+      <span class="badge" data-live-updated>Connecting…</span>
+    </div>
+    <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="surface p-4"><dt class="text-sm text-muted">Reports recorded</dt><dd data-live-stat="total" class="stat-value mt-1 text-2xl font-semibold text-navy-900">${stats.total === null ? "—" : stats.total}</dd></div>
+      <div class="surface p-4"><dt class="text-sm text-muted">Verified closures</dt><dd data-live-stat="verified" class="stat-value mt-1 text-2xl font-semibold text-navy-900">${stats.verified === null ? "—" : stats.verified}</dd></div>
+      <div class="surface p-4"><dt class="text-sm text-muted">Open reports</dt><dd data-live-stat="open" class="stat-value mt-1 text-2xl font-semibold text-navy-900">${stats.open === null ? "—" : stats.open}</dd></div>
+      <div class="surface p-4"><dt class="text-sm text-muted">Average days to close</dt><dd data-live-stat="averageDays" class="stat-value mt-1 text-2xl font-semibold text-navy-900">${stats.averageDays === null ? "—" : stats.averageDays}</dd></div>
+    </dl>
+    ${stats.total === null ? `<p class="mt-2 text-sm text-muted" role="status">Statistics are temporarily unavailable.</p>` : ""}
+  </section>
+
+  <section id="about" class="mt-8" aria-labelledby="categories-title">
+    <h2 id="categories-title" class="mb-3">Complaint categories</h2>
+    <ul class="grid list-disc gap-2 pl-5 sm:grid-cols-2 lg:grid-cols-3">
+      <li>Roads and footpaths</li><li>Waste management</li><li>Street lighting</li>
+      <li>Water supply</li><li>Drainage</li><li>Other civic issues</li>
+    </ul>
+  </section>
+
+  <section id="charter" class="notice mt-8" aria-labelledby="charter-title">
+    <h2 id="charter-title" class="text-xl">Citizen charter</h2>
+    <ul class="mb-0 mt-2 list-disc space-y-1 pl-5">
+      <li>Provide clear and accurate details when submitting a report.</li>
+      <li>Use the status history to follow recorded actions.</li>
+      <li>Review resolution evidence and give honest feedback.</li>
+      <li>Protect personal information and avoid including identifiable faces in photographs.</li>
+    </ul>
+  </section>
+  <span id="privacy"></span><span id="accessibility"></span>
+`, title: "GBA Citizen Complaint Portal" }) %>

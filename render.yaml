@@ -1,0 +1,28 @@
+# FILE: render.yaml
+# ROLE: Describes an optional HTTPS Render web service for the academic demo.
+
+services:
+  - type: web
+    name: gba-civic-complaint-portal
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run css:build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: PHOTO_CHECKS
+        value: strict
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: DEMO_MODE
+        value: "false"
+      - key: SEED_DEMO
+        value: "false"

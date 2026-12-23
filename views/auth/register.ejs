@@ -1,0 +1,19 @@
+﻿<%# FILE: views/auth/register.ejs %>
+<%# ROLE: Provides a labelled citizen registration form with safe field retention. %>
+<%# USED BY: routes/auth.js. %>
+<% const errorSummary = error ? include("../partials/error-summary", { error }) : ""; %>
+<%- include("../layouts/main", { body: `
+  <section class="mx-auto max-w-form overflow-hidden border border-rule border-t-4 border-t-navy-700 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="register-title">
+    <div class="page-title"><h1 id="register-title">Create a citizen account</h1><p>Use an account to submit and follow your reports.</p></div>
+    ${errorSummary}
+    <form method="post" action="/register" class="space-y-5">
+      <input type="hidden" name="_csrf" value="${csrfToken}">
+      <div><label class="field-label" for="name">Full name</label><input id="name" required minlength="2" maxlength="80" name="name" autocomplete="name" value="${escapeHtml(values.name || "")}" class="form-control mt-2"></div>
+      <div><label class="field-label" for="email">Email address</label><input id="email" required type="email" maxlength="254" name="email" autocomplete="email" value="${escapeHtml(values.email || "")}" class="form-control mt-2"><p class="field-hint">Use an address you can access for this project account.</p></div>
+      <div><label class="field-label" for="password">Password</label><input id="password" required type="password" minlength="10" maxlength="72" name="password" autocomplete="new-password" class="form-control mt-2"><p class="field-hint">Use 10 to 72 characters.</p></div>
+      <p class="notice">This is an academic prototype. Your report will not be sent to GBA or municipal officials.</p>
+      <button class="primary-button w-full" type="submit">Create account</button>
+    </form>
+    <p class="mt-6 border-t border-rule pt-4 text-sm text-muted">Already registered? <a href="/login">Sign in</a></p>
+  </section>
+`, title: "Create a citizen account" }) %>

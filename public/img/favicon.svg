@@ -1,0 +1,7 @@
+<!-- FILE: public/img/favicon.svg | ROLE: Browser tab icon using the portal original abstract mark. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="3" y="3" width="58" height="58" rx="4" fill="#0A2A4D"/>
+  <path d="M16 18h32v23H32l-10 8v-8h-6z" fill="#fff"/>
+  <path d="M25 27h14M25 33h10" fill="none" stroke="#123F73" stroke-linecap="square" stroke-width="2.5"/>
+  <circle cx="45" cy="43" r="7" fill="#C2570C"/>
+</svg>

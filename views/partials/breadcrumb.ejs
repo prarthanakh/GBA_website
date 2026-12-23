@@ -1,0 +1,10 @@
+﻿<%# FILE: views/partials/breadcrumb.ejs %>
+<%# ROLE: Shows the current page location within the portal hierarchy. %>
+<%# USED BY: views/layouts/main.ejs. %>
+<% if (currentPath !== "/") { %>
+  <nav class="mb-5 text-sm text-muted" aria-label="Breadcrumb">
+    <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0">
+      <li><a href="/">Home</a></li><li aria-hidden="true">/</li><li aria-current="page"><%= title || "Page" %></li>
+    </ol>
+  </nav>
+<% } %>

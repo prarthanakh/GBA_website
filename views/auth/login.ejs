@@ -1,0 +1,18 @@
+﻿<%# FILE: views/auth/login.ejs %>
+<%# ROLE: Provides a labelled, keyboard-accessible sign-in form. %>
+<%# USED BY: routes/auth.js. %>
+<% const errorSummary = error ? include("../partials/error-summary", { error }) : ""; %>
+<%- include("../layouts/main", { body: `
+  <section class="mx-auto max-w-form overflow-hidden border border-rule border-t-4 border-t-navy-700 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="login-title">
+    <div class="page-title"><h1 id="login-title">Sign in</h1><p>Access your account to manage or track a complaint.</p></div>
+    ${errorSummary}
+    <form method="post" action="/login" class="space-y-5">
+      <input type="hidden" name="_csrf" value="${csrfToken}">
+      <div><label class="field-label" for="email">Email address</label><input id="email" required type="email" maxlength="254" name="email" autocomplete="username" class="form-control mt-2"><p class="field-hint">Enter the email address registered to your account.</p></div>
+      <div><label class="field-label" for="password">Password</label><input id="password" required type="password" maxlength="72" name="password" autocomplete="current-password" class="form-control mt-2"></div>
+      ${demoMode ? `<p class="notice">Classroom demo accounts are enabled. Ask the project presenter for the current demo credentials.</p>` : ""}
+      <button class="primary-button w-full" type="submit">Sign in</button>
+    </form>
+    <p class="mt-6 border-t border-rule pt-4 text-sm text-muted">New to the portal? <a href="/register">Create a citizen account</a></p>
+  </section>
+`, title: "Sign in" }) %>

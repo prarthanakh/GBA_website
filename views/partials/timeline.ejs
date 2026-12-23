@@ -1,0 +1,12 @@
+﻿<%# FILE: views/partials/timeline.ejs %>
+<%# ROLE: Presents complaint status changes as an ordered, readable history. %>
+<%# USED BY: Complaint detail and supervisor review views. %>
+<ol class="timeline mt-4" aria-label="Complaint status history">
+  <% (typeof history !== "undefined" ? history : []).forEach(event => { %>
+    <li class="timeline-item">
+      <div class="flex flex-wrap items-center gap-2"><%- include("status-badge", { status: event.toStatus }) %><time class="text-sm text-muted" datetime="<%= new Date(event.createdAt).toISOString() %>"><%= new Date(event.createdAt).toLocaleString() %></time></div>
+      <p class="mb-0 mt-2 text-sm"><%= event.reason || "Status recorded" %></p>
+      <p class="mb-0 mt-1 text-sm text-muted">Recorded by <%= event.changedBy && event.changedBy.name ? event.changedBy.name : "System" %></p>
+    </li>
+  <% }) %>
+</ol>

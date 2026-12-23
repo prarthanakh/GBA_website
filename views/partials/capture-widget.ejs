@@ -1,0 +1,32 @@
+﻿<%# FILE: views/partials/capture-widget.ejs %>
+<%# ROLE: Provides camera capture, gallery selection, a photo preview and geotag fields. %>
+<%# USED BY: Report, resolution and future volunteer photo forms. %>
+<% const captureKind = typeof kind === "undefined" ? "before" : kind; %>
+<% const captureField = typeof fieldName === "undefined" ? "photo" : fieldName; %>
+<% const captureId = typeof widgetId === "undefined" ? `${captureKind}-capture` : widgetId; %>
+<section class="panel p-4 sm:p-5" data-capture-widget data-kind="<%= captureKind %>" data-field="<%= captureField %>" data-require-camera="<%= requireCamera ? 'true' : 'false' %>">
+  <h3 class="text-lg">Photo evidence <span class="text-sm font-normal text-muted">required</span></h3>
+  <p class="field-hint" id="<%= captureId %>-hint">Use a recent photo with location information. Avoid identifiable faces and number plates.</p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button class="primary-button" type="button" data-camera-open>Take photo with camera</button>
+    <label class="secondary-button cursor-pointer" for="<%= captureId %>-file">Choose photo</label>
+    <input id="<%= captureId %>-file" class="sr-only" type="file" name="<%= captureField %>" accept="image/jpeg,image/png,image/webp" capture="environment" required aria-describedby="<%= captureId %>-hint <%= captureId %>-status">
+  </div>
+  <p class="mt-3 text-sm text-muted" data-camera-status id="<%= captureId %>-status" role="status" aria-live="polite">Location information is required. Allow location access or use a photo with GPS metadata.</p>
+  <div class="mt-4 hidden" data-preview-panel>
+    <img class="max-h-72 w-auto border border-rule object-contain" data-photo-preview alt="Preview of selected photo">
+    <p class="mt-2 text-sm text-muted" data-photo-geotag>Photo location details will be shown here.</p>
+    <button class="secondary-button mt-2" type="button" data-camera-retake>Retake photo</button>
+  </div>
+  <input type="hidden" name="photoLatitude" value="<%= values && values.photoLatitude ? values.photoLatitude : '' %>" data-photo-lat>
+  <input type="hidden" name="photoLongitude" value="<%= values && values.photoLongitude ? values.photoLongitude : '' %>" data-photo-lng>
+  <input type="hidden" name="photoAccuracyM" value="<%= values && values.photoAccuracyM ? values.photoAccuracyM : '' %>" data-photo-accuracy>
+  <input type="hidden" name="capturedAt" value="<%= values && values.capturedAt ? values.capturedAt : '' %>" data-photo-captured-at>
+  <input type="hidden" name="captureMethod" value="<%= values && values.captureMethod ? values.captureMethod : '' %>" data-capture-method>
+  <dialog class="w-[min(94vw,720px)] border border-rule bg-white p-4 shadow-xl" data-camera-dialog aria-labelledby="<%= captureId %>-camera-title">
+    <div class="flex items-center justify-between gap-3"><h2 class="text-xl" id="<%= captureId %>-camera-title">Camera capture</h2><button class="secondary-button" type="button" data-camera-close>Close camera</button></div>
+    <video class="mt-3 max-h-[65vh] w-full bg-black" data-camera-video playsinline muted></video>
+    <p class="mt-2 text-sm text-muted" data-camera-message role="status" aria-live="polite">Allow camera and location access to take a geotagged photo.</p>
+    <div class="mt-3 flex flex-wrap justify-end gap-2"><button class="secondary-button" type="button" data-camera-close>Cancel</button><button class="primary-button" type="button" data-camera-shutter>Take photo</button></div>
+  </dialog>
+</section>

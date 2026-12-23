@@ -1,0 +1,42 @@
+<%# FILE: views/layouts/main.ejs %>
+<%# ROLE: Provides the shared accessible page frame, identity, navigation, notice, footer and scripts. %>
+<%# USED BY: Every rendered EJS page. %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A2A4D">
+  <title><%= typeof title !== "undefined" ? title : "GBA Citizen Complaint Portal" %></title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <% if (typeof useLeaflet !== "undefined" && useLeaflet) { %><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><% } %>
+</head>
+<body class="min-h-screen font-sans text-ink" data-live-role="<%= currentUser ? currentUser.role : 'PUBLIC' %>">
+  <%- include("../partials/utility-bar") %>
+  <%- include("../partials/header") %>
+  <%- include("../partials/navbar") %>
+  <main id="main-content" tabindex="-1" class="page-container min-h-[50vh] py-5 sm:py-8">
+    <p class="mb-3 text-right text-xs text-slate-500" data-live-status role="status" aria-live="polite">Connecting to live updates…</p>
+    <%- include("../partials/breadcrumb") %>
+    <%- include("../partials/flash") %>
+    <%- body %>
+  </main>
+  <%- include("../partials/footer") %>
+  <script src="/js/a11y.js" defer></script>
+  <script src="/js/live.js" defer></script>
+  <% if (typeof useLeaflet !== "undefined" && useLeaflet) { %><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script><script src="/js/volunteer-dashboard.js" defer></script><% } %>
+  <% if (typeof useCamera !== "undefined" && useCamera) { %>
+    <script src="/vendor/piexif.js" defer></script>
+    <script src="/js/geo.js" defer></script>
+    <script src="/js/camera.js" defer></script>
+  <% } %>
+  <% if (typeof useMap !== "undefined" && useMap) { %>
+    <script src="/js/map-picker.js" defer></script>
+    <script src="/js/complaint-form.js" defer></script>
+  <% } %>
+</body>
+</html>

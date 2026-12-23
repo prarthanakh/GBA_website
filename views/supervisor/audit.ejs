@@ -1,0 +1,19 @@
+<%# FILE: views/supervisor/audit.ejs %>
+<%# ROLE: Provides supervisors with a read-only, filterable audit log. %>
+<%- include("../layouts/main", { body: `
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <a class="text-sm text-gba-700 underline" href="/supervisor/dashboard">Back to supervisor dashboard</a>
+    <p class="mt-5 text-sm font-semibold uppercase tracking-wide text-gba-700">Oversight</p>
+    <h1 class="mt-2 text-3xl font-bold">Audit log</h1>
+    <p class="mt-2 text-slate-600">Read-only records of account, complaint and system actions. Showing up to 200 matching records.</p>
+    <form class="mt-6 grid gap-4 rounded-lg border border-slate-200 bg-white p-5 sm:grid-cols-2 lg:grid-cols-5" method="get" action="/supervisor/audit">
+      <label class="block text-sm font-medium">Actor<select name="actor" class="form-control mt-1"><option value="">All actors</option>${actors.map(actor => `<option value="${actor._id}" ${filters.actor === String(actor._id) ? "selected" : ""}>${escapeHtml(actor.name)} (${escapeHtml(actor.role)})</option>`).join("")}</select></label>
+      <label class="block text-sm font-medium">Action<select name="action" class="form-control mt-1"><option value="">All actions</option>${actionOptions.map(action => `<option value="${escapeHtml(action)}" ${filters.action === action ? "selected" : ""}>${escapeHtml(action.replaceAll("_", " "))}</option>`).join("")}</select></label>
+      <label class="block text-sm font-medium">From date<input class="form-control mt-1" type="date" name="from" value="${escapeHtml(filters.from)}"></label>
+      <label class="block text-sm font-medium">To date<input class="form-control mt-1" type="date" name="to" value="${escapeHtml(filters.to)}"></label>
+      <div class="flex items-end gap-2"><button class="primary-button" type="submit">Filter</button><a class="secondary-button" href="/supervisor/audit">Clear</a></div>
+    </form>
+    <h2 class="mt-8 text-xl font-semibold">${entries.length} matching record(s)</h2>
+    ${entries.length ? `<ol class="mt-3 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white">${entries.map(entry => `<li class="p-4"><div class="flex flex-wrap items-start justify-between gap-2"><div><p class="font-semibold">${escapeHtml(entry.action.replaceAll("_", " "))}</p><p class="mt-1 text-sm text-slate-600">${entry.actorId ? `${escapeHtml(entry.actorId.name)} (${escapeHtml(entry.actorRole)})` : `System (${escapeHtml(entry.actorRole)})`} · ${escapeHtml(entry.targetType)} ${escapeHtml(String(entry.targetId))}</p></div><time class="text-xs text-slate-500">${new Date(entry.createdAt).toLocaleString()}</time></div>${entry.details && Object.keys(entry.details).length ? `<details class="mt-3"><summary class="cursor-pointer text-sm text-gba-700">View recorded details</summary><dl class="mt-2 grid gap-1 text-sm sm:grid-cols-2">${Object.entries(entry.details).map(([key, value]) => `<div><dt class="inline font-medium">${escapeHtml(key.replaceAll("_", " "))}: </dt><dd class="inline break-words">${escapeHtml(typeof value === "string" ? value : JSON.stringify(value))}</dd></div>`).join("")}</dl></details>` : ""}</li>`).join("")}</ol>` : `<p class="mt-3 rounded-lg border border-dashed border-slate-300 bg-white p-6 text-slate-600">No audit records match these filters.</p>`}
+  </section>
+`, title }) %>

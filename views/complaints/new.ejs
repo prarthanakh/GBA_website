@@ -1,0 +1,50 @@
+﻿<%# FILE: views/complaints/new.ejs %>
+<%# ROLE: Guides citizens through photo, location, details and review before submitting a report. %>
+<%# USED BY: routes/complaints.js. %>
+<% const errorSummary = error ? include("../partials/error-summary", { error }) : ""; %>
+<% const captureWidget = include("../partials/capture-widget", { kind: "before", fieldName: "photo", widgetId: "before-capture", requireCamera: false, maxUploadMb, values }); %>
+<% const mapPicker = include("../partials/map-picker", { values }); %>
+<%- include("../layouts/main", { body: `
+  <section class="page-title"><h1>Report a civic issue</h1><p>Share a photo, location and clear details so the report can be reviewed.</p></section>
+  <p class="notice notice-warning mb-5">Academic prototype. This report will not be sent to GBA or municipal officials.</p>
+  ${errorSummary}
+  <form method="post" action="/complaints" enctype="multipart/form-data" class="space-y-4" id="complaint-form" novalidate>
+    <input type="hidden" name="_csrf" value="${csrfToken}">
+    <div class="mb-4" role="progressbar" aria-label="Report progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" data-step-progress>
+      <p class="mb-2 font-semibold text-navy-900" data-step-label>Step 1 of 4: Photo</p>
+      <div class="h-2 border border-rule bg-white"><div class="h-full bg-navy-700" data-step-progress-fill style="width:25%"></div></div>
+    </div>
+
+    <section class="report-step" data-step-panel="1" aria-labelledby="photo-step-title">
+      <h2 id="photo-step-title" class="mb-4">Step 1: Photo</h2>
+      ${captureWidget}
+    </section>
+    <section class="report-step" data-step-panel="2" aria-labelledby="location-step-title" hidden>
+      <h2 id="location-step-title" class="mb-4">Step 2: Location</h2>
+      ${mapPicker}
+    </section>
+    <section class="report-step space-y-5" data-step-panel="3" aria-labelledby="details-step-title" hidden>
+      <h2 id="details-step-title">Step 3: Details</h2>
+      <div><label class="field-label" for="category">Issue category <span class="font-normal">required</span></label><select id="category" required name="category" class="form-control mt-2"><option value="">Choose a category</option>${categories.map(category => `<option value="${category}" ${values.category === category ? "selected" : ""}>${category === "ROADS" ? "Roads and potholes" : category === "WASTE" ? "Garbage and waste" : category === "STREETLIGHT" ? "Streetlights" : category === "WATER" ? "Water leakage" : category === "DRAINAGE" ? "Drainage" : "Other civic issue"}</option>`).join("")}</select></div>
+      <div><label class="field-label" for="title">Short title <span class="font-normal">required</span></label><input id="title" required minlength="5" maxlength="120" name="title" value="${escapeHtml(values.title || "")}" class="form-control mt-2" placeholder="e.g. Large pothole near the bus stop"></div>
+      <div><label class="field-label" for="description">What is the issue? <span class="font-normal">required</span></label><textarea id="description" required minlength="20" maxlength="5000" rows="5" name="description" class="form-control mt-2">${escapeHtml(values.description || "")}</textarea><p class="field-hint">Describe what is happening and how it affects the area.</p></div>
+      <div><label class="field-label" for="addressText">Address or nearby landmark <span class="font-normal">required</span></label><input id="addressText" required minlength="5" maxlength="300" name="addressText" value="${escapeHtml(values.addressText || "")}" class="form-control mt-2" placeholder="Street, area or nearby landmark"></div>
+      ${currentUser.role === "VOLUNTEER" ? `<fieldset class="space-y-3 rounded border border-slate-300 bg-white p-4"><legend class="px-1 font-semibold">Assisted filing</legend><label class="flex items-start gap-3"><input class="mt-1 h-5 w-5" type="checkbox" name="fileOnBehalf" value="yes" ${values.onBehalf || onBehalf ? "checked" : ""}><span class="text-sm">I am submitting this report for a resident with their consent.</span></label><p class="field-hint">Leave unchecked to report an issue for yourself. Resident contact details are visible only to the reporting volunteer and authorized staff.</p><div><label class="field-label" for="residentName">Resident name (when filing for someone)</label><input class="form-control mt-1" id="residentName" name="residentName" maxlength="80" value="${escapeHtml(values.residentName || "")}"></div><div><label class="field-label" for="residentPhone">Resident phone number (when filing for someone)</label><input class="form-control mt-1" id="residentPhone" name="residentPhone" maxlength="30" autocomplete="tel" value="${escapeHtml(values.residentPhone || "")}"></div><label class="flex items-start gap-3"><input class="mt-1 h-5 w-5" type="checkbox" name="onBehalfConsent" value="yes" ${values.onBehalfConsent === "yes" ? "checked" : ""}><span class="text-sm">The resident agreed to have this report and these contact details submitted.</span></label></fieldset>` : ""}
+      <p class="notice">Only include information relevant to the civic issue. Avoid identifiable faces and vehicle number plates.</p>
+    </section>
+    <section class="report-step" data-step-panel="4" aria-labelledby="review-step-title" hidden>
+      <h2 id="review-step-title">Step 4: Review and submit</h2>
+      <p class="text-muted">Check the details before sending your report to this prototype database.</p>
+      <dl class="mt-4 divide-y divide-rule border border-rule bg-white" data-review-summary></dl>
+      <p class="notice notice-warning mt-4">Submitting stores this report in the shared project database. It does not notify municipal officials.</p>
+    </section>
+    <div class="mobile-action-bar -mx-4 flex items-center justify-between gap-3 sm:mx-0 sm:justify-end">
+      <button class="secondary-button" type="button" data-step-back disabled>Back</button>
+      <span class="text-sm text-muted" data-step-counter aria-live="polite">Step 1 of 4</span>
+      <button class="primary-button" type="button" data-step-next>Next</button>
+      <button class="primary-button hidden" type="submit" data-submit-report>Submit complaint</button>
+    </div>
+  </form>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+`, title, useMap: true, useCamera: true }) %>

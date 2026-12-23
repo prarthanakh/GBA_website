@@ -1,0 +1,10 @@
+<%# FILE: views/auth/volunteer-dashboard.ejs %>
+<%# ROLE: Provides the first role-specific landing page for approved volunteers. %>
+<%- include("../layouts/main", { body: `
+  <section class="mx-auto max-w-5xl px-4 py-10">
+    <p class="text-sm font-semibold uppercase tracking-wide text-gba-700">Approved volunteer</p>
+    <h1 class="mt-2 text-3xl font-bold">Volunteer dashboard</h1>
+    <p class="mt-3 max-w-2xl text-slate-600">Your volunteer account is active. Nearby complaint checks and on-site verification will appear here in the next project phase.</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="primary-button" href="/complaints/new">Report an issue</a><a class="secondary-button" href="/citizen/complaints">My complaints</a><a class="secondary-button" href="/notifications">Notifications</a></div>
+  </section>
+`, title }) %>

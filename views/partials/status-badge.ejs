@@ -1,0 +1,6 @@
+﻿<%# FILE: views/partials/status-badge.ejs %>
+<%# ROLE: Renders a complaint status as a readable label with text and a restrained border. %>
+<%# USED BY: Complaint list, detail, timeline and dashboard views. %>
+<% const statusText = String(typeof status !== "undefined" ? status : "UNKNOWN").replaceAll("_", " "); %>
+<% const statusClass = ["CLOSED_VERIFIED"].includes(status) ? "border-govgreen-700 text-govgreen-700" : ["DISPUTED", "ESCALATED", "REJECTED"].includes(status) ? "border-govred-700 text-govred-700" : ["RESOLVED_PENDING_VERIFICATION", "UNDER_REVIEW"].includes(status) ? "border-saffron-600 text-saffron-600" : "border-rule text-navy-900"; %>
+<span class="badge <%= statusClass %>" data-status="<%= status %>"><%= statusText %></span>

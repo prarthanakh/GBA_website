@@ -1,0 +1,9 @@
+﻿<%# FILE: views/errors/404.ejs %>
+<%# ROLE: Explains that the requested page could not be found. %>
+<%# USED BY: app.js for unknown routes. %>
+<%- include("../layouts/main", { body: `
+  <section class="mx-auto max-w-3xl border border-rule border-t-4 border-t-navy-700 bg-white p-6">
+    <div class="page-title"><h1>Page not found</h1><p>The requested page does not exist or may have moved.</p></div>
+    <a class="primary-button" href="/">Return to the home page</a>
+  </section>
+`, title: "404 - Page not found" }) %>

@@ -1,0 +1,6 @@
+﻿<%# FILE: views/partials/flash.ejs %>
+<%# ROLE: Announces request result notices to screen readers and sighted users. %>
+<%# USED BY: views/layouts/main.ejs. %>
+<% if (notice) { %>
+  <div class="notice notice-success mb-5" role="status" aria-live="polite"><%= notice %></div>
+<% } %>

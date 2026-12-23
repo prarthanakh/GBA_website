@@ -1,0 +1,17 @@
+﻿<%# FILE: views/partials/footer.ejs %>
+<%# ROLE: Shows service, help and policy links with the academic prototype disclaimer. %>
+<%# USED BY: views/layouts/main.ejs. %>
+<footer class="site-footer mt-8">
+  <div class="page-container grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-labelledby="footer-about"><h2 id="footer-about" class="text-lg text-white">About</h2><ul class="mt-2 space-y-2 text-sm"><li><a href="/#about">About this portal</a></li><li><a href="/#charter">Citizen charter</a></li></ul></section>
+    <section aria-labelledby="footer-services"><h2 id="footer-services" class="text-lg text-white">Services</h2><ul class="mt-2 space-y-2 text-sm"><li><a href="/complaints/new">Register a complaint</a></li><li><a href="/citizen/complaints">Track complaint status</a></li></ul></section>
+    <section aria-labelledby="footer-help"><h2 id="footer-help" class="text-lg text-white">Help</h2><p class="mt-2 text-sm">Fictional help line: 080-0000-0000 (not a real number)</p><a class="text-sm" href="mailto:help@example.test">Email: help@example.test (fictional)</a></section>
+    <section aria-labelledby="footer-policies"><h2 id="footer-policies" class="text-lg text-white">Policies</h2><ul class="mt-2 space-y-2 text-sm"><li><a href="/#privacy">Privacy</a></li><li><a href="/#accessibility">Accessibility</a></li><li><a href="/#disclaimer">Disclaimer</a></li></ul></section>
+  </div>
+  <div class="border-t border-white/30">
+    <div class="page-container flex flex-col gap-2 py-4 text-sm sm:flex-row sm:items-start sm:justify-between">
+      <p class="m-0 max-w-3xl">Academic prototype for the PBL course, RV Institute of Technology and Management. Not affiliated with or endorsed by GBA.</p>
+      <p class="m-0 shrink-0">Last updated: <%= new Date().toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric" }) %></p>
+    </div>
+  </div>
+</footer>

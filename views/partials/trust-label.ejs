@@ -1,0 +1,6 @@
+﻿<%# FILE: views/partials/trust-label.ejs %>
+<%# ROLE: Explains the confirmation basis recorded when a complaint is closed. %>
+<%# USED BY: Complaint detail and public complaint summary views. %>
+<% const trustLabels = { CITIZEN_CONFIRMED: "Confirmed by citizen", VOLUNTEER_CONFIRMED: "Confirmed on site by volunteer", CITIZEN_AND_VOLUNTEER: "Confirmed by citizen and volunteer", NEIGHBOURS_CONFIRMED: "Confirmed by nearby residents", SUPERVISOR_REVIEWED: "Closed after supervisor review", AUTO_CLOSED: "Auto-closed, no response", CITIZEN_UNCONFIRMED: "Auto-closed, no response" }; %>
+<% const trustCode = typeof closureLabel !== "undefined" ? closureLabel : (typeof complaint !== "undefined" ? complaint.closureLabel : null); %>
+<% if (trustCode) { %><p class="notice mb-0" role="status"><strong>Closure basis:</strong> <%= trustLabels[trustCode] || String(trustCode).replaceAll("_", " ") %></p><% } %>
