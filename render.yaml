@@ -6,7 +6,7 @@ services:
     name: gba-civic-complaint-portal
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run css:build
+    buildCommand: npm ci --include=dev && npm run css:build
     startCommand: npm start
     healthCheckPath: /health
     envVars:
